@@ -21,12 +21,12 @@ int main(int argc, char *argv[]) {
   std::ifstream fp(file_name);
 
   while (getline(fp, id)) {
-    if (ids.find(id) != ids.end()) {
-
-    } else {
+    if (ids.find(id) != ids.end())
+      ids[id]++;
+    else
       ids.emplace(id, 0);
-    }
   }
+
   for (int i = 0; i < 3; ++i) {
     /*
         auto it = std::max_element(
